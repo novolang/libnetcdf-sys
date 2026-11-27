@@ -1,6 +1,6 @@
 [package]
 name        = "libnetcdf-sys"
-version     = "0.1.2"
+version     = "0.1.3"
 description = "Bindings over libnetcdf, the NetCDF-C library: the dataset and its define mode, the dimensions, the variables, the whole-array and slice accessors for doubles, integers and text, the attributes, the netCDF-4 compression settings and the error strings, one declaration per C entry point."
 license     = "Apache-2.0"
 

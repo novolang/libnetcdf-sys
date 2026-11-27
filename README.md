@@ -92,19 +92,19 @@ fn main() [io, ffi]
     let ncid = ptr.read_word(nc_slot)
 
     let nvars = ptr.alloc_word()
-    let _counted = libnetcdf.nc_inq(ncid, 0, nvars, 0, 0)
+    libnetcdf.nc_inq(ncid, 0, nvars, 0, 0)
     let name = ptr.alloc(257)
     let ndims = ptr.alloc_word()
     for varid in 0..ptr.read_word(nvars)
-        let _named = libnetcdf.nc_inq_varname(ncid, varid, name)
-        let _shaped = libnetcdf.nc_inq_varndims(ncid, varid, ndims)
+        libnetcdf.nc_inq_varname(ncid, varid, name)
+        libnetcdf.nc_inq_varndims(ncid, varid, ndims)
         println("${ptr.read_str(name)} over ${ptr.read_word(ndims)} dimension(s)")
 
     ptr.free(ndims)
     ptr.free(name)
     ptr.free(nvars)
     ptr.free(nc_slot)
-    let _closed = libnetcdf.nc_close(ncid)
+    let _ = libnetcdf.nc_close(ncid)
 ```
 
 The fence reads `novo ignore`, so `novo doc` lists the example and does
