@@ -14,6 +14,10 @@ stability   = "experimental"
 # declaration of a function in libnetcdf.
 layer       = "sys"
 
+# The declarations bind a library of the host, so the package is code for
+# a host and a project at the embedded tier does not hold it.
+host_only   = true
+
 category    = "bindings"
 
 # The one C library.  `libnetcdf.so` is what the loader resolves these
